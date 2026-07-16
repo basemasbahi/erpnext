@@ -35,7 +35,7 @@ def validate_return_against(doc):
 	else:
 		ref_doc = frappe.get_doc(doc.doctype, doc.return_against)
 
-		party_type = "customer" if doc.doctype in ("Sales Invoice", "Delivery Note") else "supplier"
+		party_type = "customer" if doc.doctype in ("Sales Invoice", "Delivery Note", "POS Invoice") else "supplier"
 
 		if ref_doc.get(party_type) != doc.get(party_type):
 			frappe.throw(
